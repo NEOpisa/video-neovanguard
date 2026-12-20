@@ -1,6 +1,6 @@
 ---
 name: video-neovanguard
-description: Produz minidocumentários verticais (9:16) em Remotion no estilo Neovanguard, a partir de uma narração pronta (áudio) e de um roteiro. Feed que rola como TikTok, fontes reais em janelas de site e de terminal, títulos enormes, moeda com curva elíptica, fundo de água escura e legenda sincronizada palavra por palavra. Use sempre que o pedido for montar, animar, sincronizar, renderizar, corrigir ou revisar um vídeo, Reel, TikTok ou episódio nesse estilo, mesmo que a pessoa só mande o áudio da narração ou diga "faz o vídeo", "anima essa cena" ou "renderiza".
+description: Produz minidocumentários verticais (9:16) em Remotion no estilo Neovanguard, a partir de uma narração pronta (áudio) e de um roteiro. Feed que rola como TikTok, planos 3D de cinema (moeda, rede, servidores, prédios, cofre, globo), recorte de jornal, fontes reais em janelas de site e de terminal, títulos enormes, fundo de água escura e legenda sincronizada palavra por palavra. Use sempre que o pedido for montar, animar, sincronizar, renderizar, corrigir ou revisar um vídeo, Reel, TikTok ou episódio nesse estilo, mesmo que a pessoa só mande o áudio da narração ou diga "faz o vídeo", "anima essa cena" ou "renderiza".
 ---
 
 # Vídeo Neovanguard
@@ -44,28 +44,34 @@ As escolhas criativas são da pessoa que pediu o vídeo.
    `scripts/montar.py <projeto> roteiro/palavras.json roteiro/roteiro.json`.
 5. **Fontes**: abra cada uma e copie o texto original (`references/evidencias.md`). Fonte que não abre ou não diz o que
    a narração afirma: pare e avise antes de animar.
-6. **Cenas**: leia `references/estilo.md` e `src/cenas/Exemplo.ts`. Crie `src/cenas/Itens.ts` com a lista `itens`, aponte
-   `src/cenas/index.ts` para ele e apague o Exemplo. Confira os tipos com `npx tsc --noEmit -p .`.
-7. **Conferir** (obrigatório antes do render): `python3 scripts/conferir.py <projeto> --quadros` gera
+6. **Estética de cada tela**: leia `references/cinema.md` e decida com a pessoa, tela por tela: plano 3D, jornal, site,
+   terminal ou água. Mostre a lista com o plano e o motivo, e um quadro da `--prova` quando houver dúvida.
+7. **Cenas**: leia `references/estilo.md` e `src/cenas/Exemplo.ts`. Crie `src/cenas/Itens.ts` com a lista `itens`, aponte
+   `src/cenas/index.ts` para ele e apague o Exemplo. Os planos 3D vão em `public/dados/planos.json` (troque o do exemplo). Confira os tipos com `npx tsc --noEmit -p .`.
+8. **Planos 3D**: `python3 scripts/cinema.py <projeto> --prova`, olhe a folha e ajuste; depois sem `--prova` para gerar todos os
+   quadros. Rode de novo sempre que mudar narração, itens ou planos: só refaz o que mudou.
+9. **Conferir** (obrigatório antes do render): `python3 scripts/conferir.py <projeto> --quadros` gera
    `entrega/conferencia/folha-NN.jpg` (4 telas por folha: entrada, meio e saída). Abra **todas** e procure texto cortado,
    sobreposição, grifo errado, destaque que não bate com a fala e tela vazia. Corrija até dar 0 erros. Tela com menos
    de 3 s: junte com a vizinha; se ficar, diga qual e por quê.
-8. **Render**: veja se não há outro rodando (`pgrep -af "remotion render"`) e rode
+10. **Render**: veja se não há outro rodando (`pgrep -af "remotion render"`) e rode
    `nice -n 15 npx remotion render Episodio entrega/<nome>.mp4 --codec=h264 --audio-codec=aac`.
-9. **Revisão final**: `python3 scripts/conferir.py <projeto> --video entrega/<nome>.mp4`, e olhe quadros de 2 ou 3 rolagens
+11. **Revisão final**: `python3 scripts/conferir.py <projeto> --video entrega/<nome>.mp4`, e olhe quadros de 2 ou 3 rolagens
    e do encerramento no MP4 pronto. Entregue o MP4, `legendas.srt` e `fontes.md` (fonte, URL, data e trecho usado).
 
 ## Regras que não mudam
 
 - **A voz manda no tempo.** Nunca corte, acelere nem ponha silêncio na narração. Falta tempo numa tela: junte ou simplifique.
-- **Feed, sites e terminal são a identidade.** Melhorar o visual nunca é motivo para tirar a rolagem ou as janelas.
+- **Feed, sites, terminal e jornal são a identidade.** Melhorar o visual nunca é motivo para tirar a rolagem ou as janelas.
 - **Evidência real.** Texto copiado da fonte, com a fonte no rodapé. Sem logotipo de terceiros, sem imitar o layout de
   um site de verdade, sem rosto de pessoa real, sem saída de terminal inventada.
 - **Conceito não é fato.** Possibilidade teórica nunca aparece como algo que aconteceu.
-- **Ilustração, não foto.** Nada de hacker de capuz, chuva de código, moeda dourada girando ou foguete.
+- **Modelo 3D que explica.** Ele ajuda a entender a frase ou não entra. Encenação leva `k.etiqueta('ILLUSTRATION')`.
+- **Sem clichê.** Nada de hacker de capuz, chuva de código, moeda girando sem motivo ou foguete. O B é sempre dourado.
 - **Uma ideia por vez, sempre viva.** Cada tela traz uma coisa, e algo nela se move puxado pela fala.
 
 ## Referências
 
 - `references/estilo.md`: identidade, medidas do quadro, peças do kit e ritmo. Leia antes da primeira cena.
-- `references/evidencias.md`: site ou terminal, como copiar o texto e sincronizar o grifo.
+- `references/cinema.md`: planos 3D, câmera, catálogo e qual estética usar. Leia antes de propor as telas.
+- `references/evidencias.md`: site, terminal ou jornal, como copiar o texto e sincronizar o grifo.

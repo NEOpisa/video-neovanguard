@@ -6,6 +6,7 @@ Uso: conferir.py <projeto> [--quadros] [--video entrega/nome.mp4]
 Sempre: lê a lista `itens` em src/cenas e calcula quando cada item chega (como o Feed faz).
   ERRO   frase fora da narração, item fora de ordem, item alto demais, legenda com mais de
          2 linhas, resto do modelo (Exemplo) no episódio
+  ERRO   plano 3D que falta ou ficou com o tempo antigo
   AVISO  item pouco tempo na tela, fontes.md ausente
 --quadros  tira 3 quadros de cada item (entrada, meio, saída) e junta em entrega/conferencia/*.jpg
 --video    confere o MP4: 1080x1920, 30 fps, tem áudio, duração = imagem prevista
@@ -42,6 +43,7 @@ def ler_itens(proj):
                 return r.group(r.lastindex) if r else None
             itens.append({'id': campo(r'\bid:\s*([\'"`])(.*?)\1'),
                           'frase': campo(r'\bfrase:\s*([\'"`])(.*?)\1'),
+                          'janela': bool(re.search(r'\bjanela:\s*true', o)),
                           'altura': campo(r'\baltura:\s*(\d+)'),
                           'apos': float(campo(r'\bapos:\s*([\d.]+)') or 0)})
         return arq, itens
@@ -81,6 +83,22 @@ def main():
     for l in ep['legendas']:
         if l['texto'].count('\n') > 1:
             erros.append(f"legenda com {l['texto'].count(chr(10)) + 1} linhas em {l['inicio']:.1f}s: {l['texto']!r}; rode montar.py de novo")
+    arq3d = f'{proj}/public/dados/planos.json'
+    if os.path.exists(arq3d):
+        pedidos3d, prontos = json.load(open(arq3d, encoding='utf-8')), json.load(open(f'{proj}/public/dados/cinema.json', encoding='utf-8'))
+        for k, it in enumerate(itens):
+            if it['id'] not in pedidos3d:
+                continue
+            p = prontos.get(it['id'])
+            fim = itens[k + 1]['em'] if k + 1 < len(itens) else total
+            if not p:
+                erros.append(f"{it['id']}: o plano 3D não foi gerado; rode cinema.py")
+            elif p['de'] != max(0, math.floor((it['em'] - 1) * FPS)) or p['ate'] != math.ceil((fim + .2) * FPS):
+                erros.append(f"{it['id']}: o plano 3D é de outro tempo; rode cinema.py de novo")
+            elif len(glob.glob(f"{proj}/public/cinema/{it['id']}/*.jpg")) != p['ate'] - p['de']:
+                erros.append(f"{it['id']}: faltam quadros do plano 3D; apague public/cinema/{it['id']} e rode cinema.py")
+        for k in set(pedidos3d) - {i['id'] for i in itens}:
+            erros.append(f'planos.json: "{k}" não é id de nenhum item')
     if not os.path.exists(f'{proj}/entrega/fontes.md'):
         avisos.append('falta entrega/fontes.md')
 

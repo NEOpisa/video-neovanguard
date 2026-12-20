@@ -6,6 +6,8 @@ Skill para o **Claude Code** e o **Codex** que transforma uma narração pronta 
 ![Quadros do exemplo](docs/previa.jpg)
 
 - Feed que rola como TikTok, uma informação por tela
+- Planos 3D de cinema: moeda, rede, servidores, prédios com letreiro, cofre, cadeado, globo e mais, com a câmera presa à fala
+- Recorte de jornal com a manchete real e o traço que corre na hora certa
 - Fontes reais em janela de site, que rola até o trecho e grifa na hora da fala, e em terminal
 - Moeda com a curva elíptica do Bitcoin, que vira chave, cadeado e hexágono
 - Legenda sincronizada palavra por palavra, feita no próprio PC
@@ -20,6 +22,8 @@ Precisa de Linux, macOS ou Windows com WSL, e de **Node 18+**, **Python 3**, **f
 | Arch | `sudo pacman -S nodejs npm python ffmpeg` e `whisper.cpp` pelo AUR |
 | macOS | `brew install node python ffmpeg whisper-cpp` |
 | Ubuntu / WSL | `sudo apt install python3 ffmpeg`, Node pelo [site oficial](https://nodejs.org) e [whisper.cpp](https://github.com/ggml-org/whisper.cpp) compilado |
+
+Os planos 3D usam a placa de vídeo (OpenGL 3.3) e preparam sozinhos um ambiente Python na primeira vez.
 
 O programa do whisper precisa responder pelo nome `whisper-cli`. Depois, o modelo de voz em inglês (cerca de 490 MB):
 
@@ -58,10 +62,17 @@ Nome, slogan e cores ficam num arquivo só do projeto: `src/marca.ts`. Se não m
 ```bash
 VIDEOS_DIR=~/videos scripts/novo-projeto.sh teste
 cd ~/videos/teste
+python3 <pasta da skill>/scripts/cinema.py .
 npx remotion render Episodio exemplo.mp4
 ```
 
-## Licenças
+## Créditos e licenças
+
+Os modelos 3D, o motor de luz e lente, a maior parte dos planos e as texturas de papel são de **João**, da
+[3D-model-LIB](https://github.com/joaoinky/3D-model-LIB). Para usá-los fora desta skill, fale com ele.
+Mapa do globo: [Natural Earth](https://www.naturalearthdata.com) (domínio público). Letra dos letreiros: Oswald (OFL).
+
+![Planos 3D](docs/catalogo-3d.jpg)
 
 O vídeo é montado com o [Remotion](https://www.remotion.dev/docs/license), gratuito para pessoas e empresas pequenas;
 empresas maiores precisam de licença. Use só narração e fontes que você tem direito de usar.

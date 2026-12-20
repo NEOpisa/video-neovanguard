@@ -3,6 +3,7 @@ export const marca = {
   nome: 'NEOVANGUARD', // aparece no encerramento
   slogan: ['Building secure, private and', 'decentralized technology.'], // até 2 linhas
   terminal: 'neovanguard@dossier', // título da janela de terminal
+  cinema: 'azul', // cor dos modelos 3D: 'azul' ou 'laranja' (o B do Bitcoin é sempre dourado)
 };
 
 export const cores = {

@@ -1,17 +1,19 @@
 # Estilo da série
 
 Um minidocumentário com cara de feed: cada informação é uma tela, e a tela rola como num TikTok. O que é fonte aparece
-como site ou terminal. O resto é ilustração vetorial grande, sobre água escura.
+como site, terminal ou jornal. O que se pode mostrar vira plano 3D em tela cheia. O resto é ilustração vetorial grande,
+sobre água escura.
 
 Tudo é desenhado por `src/nv/motor.ts`. O episódio só escreve `src/cenas/`, e a marca fica em `src/marca.ts`.
 
 ## Identidade (nunca tirar)
 
 1. **Rolagem de feed**: a tela atual sobe inteira e a próxima vem de baixo, uma informação por vez. O motor faz sozinho.
-2. **Sites e terminal**: fonte da web aparece em `k.site`; arquivo técnico, em `k.terminal`.
-3. **Cenas grandes**: o painel ocupa a área útil e a palavra-chave é enorme.
-4. **Água escura, vidro e cometa** a cada troca de tela.
-5. **Moeda com a curva elíptica** (secp256k1, calculada pela equação), que vira chave, cadeado e hexágono. É o objeto
+2. **Sites, terminal e jornal**: fonte da web aparece em `k.site`; arquivo técnico, em `k.terminal`; notícia, em `k.jornal`.
+3. **Planos 3D em tela cheia**, azuis, com o **B do Bitcoin sempre dourado** (`references/cinema.md`).
+4. **Cenas grandes**: o painel ocupa a área útil e a palavra-chave é enorme.
+5. **Água escura e vidro** nas telas sem plano 3D; **cometa** a cada troca de tela.
+6. **Moeda com a curva elíptica** (secp256k1, calculada pela equação), que vira chave, cadeado e hexágono. É o objeto
    recorrente da série; um episódio de outro assunto pode ter outro objeto, escolhido pela pessoa.
 
 Já foi reprovado: linha ou fio na tela, néon cruzando o quadro, bichos ou estrelas no fundo, rastro de bolinhas, itens
@@ -57,6 +59,9 @@ palavras: se o áudio mudar, tudo acompanha. Palavras que não existem na narra�
 | `k.moeda({y, tamanho, desenho, chave, cadeado, hexagono, risco})` | a moeda; os valores de 0 a 1 transformam |
 | `k.site({endereco, titulo, data, fonte, trechos})` | página que rola até o trecho e grifa (item com `janela: true`) |
 | `k.terminal({caminho, comando, linhas, fonte})` | terminal que digita (item com `janela: true`) |
+| `k.chamada(cima, palavra, {em, ate, cor, alto, tamanho})` | título sobre plano 3D; `alto: true` aqui e no item põe no alto |
+| `k.etiqueta(texto, em)` | data, lugar ou ILLUSTRATION no alto do plano 3D |
+| `k.jornal({veiculo, data, titulo, grifo, autor, recorte, fonte})` | folha de jornal com traço na manchete; `recorte` cai por cima com um trecho (item com `janela: true`) |
 | `k.topo(texto, de, ate)` | palavra grande acima de uma janela |
 | `k.lista([{texto, em}])` | até 3 passos |
 | `k.pessoa(x, y, tamanho)` | silhueta neutra; pessoa real nunca ganha rosto |
@@ -73,3 +78,4 @@ palavras: se o áudio mudar, tudo acompanha. Palavras que não existem na narra�
 - Um conceito abstrato vira um objeto concreto. Proponha a metáfora quando o roteiro não trouxer; não invente sem aprovação.
 - A primeira tela faz a pergunta do vídeo em até 2 s.
 - Movimento suave, sem zoom brusco, tremor ou piscar.
+- Alterne as estéticas: no máximo três telas seguidas do mesmo tipo (3D, janela, jornal, água).

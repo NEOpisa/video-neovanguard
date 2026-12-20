@@ -1,6 +1,7 @@
 // O padrão visual inteiro, em SVG: água, feed que rola, cometa, vidro, janela de site, terminal,
 // moeda com a curva elíptica, legenda e encerramento. As cenas (src/cenas) só usam o `Kit`.
 // O quadro tem 1080×1920; o painel de cada cena vai de x 78 a 934 e de y 220 a 1276 (centro x 506).
+import cinema from '../../public/dados/cinema.json';
 import {cores, marca} from '../marca';
 import larguras from './larguras.json';
 import {duracaoTotal, episodio, fimDaVoz, fimDe, normalizar, quando} from './tempo';
@@ -14,17 +15,30 @@ export type Trecho = {
 };
 export type Site = {endereco: string; titulo: string; data: string; fonte: string; trechos: Trecho[]};
 export type Terminal = {caminho: string; comando: string[]; linhas: {rotulo?: string; texto: string; cor?: string}[]; fonte: string};
+export type Jornal = {
+  veiculo: string; // nome do jornal, em letra comum: nunca o logotipo
+  secao?: string; // linha pequena no alto (padrão: PRESS / IMPRENSA)
+  data: string;
+  titulo: string; // a manchete como foi publicada
+  grifo?: {trecho: string; em: Quando}; // parte da manchete que ganha o traço
+  autor?: string;
+  recorte?: {texto: string; grifo?: {trecho: string; em: Quando}; em: Quando}; // tira de papel que cai por cima com um trecho da matéria
+  fonte: string;
+};
 export type Moeda = {y: number; tamanho: number; x?: number; desenho?: number; chave?: number; cadeado?: number; hexagono?: number; risco?: number};
 export type Item = {
   id: string;
   frase: string; // primeiras palavras da narração em que a tela chega ('' = começo)
   altura: number; // 1056 = painel cheio
   janela?: boolean; // true para site e terminal (a janela já é o painel)
+  alto?: boolean; // plano 3D com o título no alto (`k.chamada(…, {alto: true})`)
   cena: (k: Kit) => void;
 };
 
 const {destaque: B, texto: W, suave: S, rotulo: L, ok: G, perigo: R, fundo: F0, fundoClaro: F1, vidro: V, painel: P} = cores;
-export const TITULO = 'Oswald', MONO = 'JetBrains Mono', CORPO = 'Inter';
+export const TITULO = 'Oswald', MONO = 'JetBrains Mono', CORPO = 'Inter', SERIFA = 'Source Serif Four';
+export const TEXTURAS = ['nv/folha.jpg', 'nv/grafite.jpg'];
+const PLANOS = cinema as Record<string, {de: number; ate: number}>; // gerado por scripts/cinema.py
 export const limita = (n: number) => Math.max(0, Math.min(n, 1));
 export const suaviza = (x: number) => limita(x) ** 2 * (3 - 2 * limita(x));
 const esc = (x: string) => x.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
@@ -47,6 +61,10 @@ const defs = `<defs>
 <clipPath id="janela"><rect x="78" y="412" width="856" height="864" rx="34"/></clipPath>
 <clipPath id="pagina"><rect x="80" y="512" width="852" height="694"/></clipPath>
 <linearGradient id="fundo" x2="0" y2="1"><stop stop-color="${F0}" stop-opacity="0"/><stop offset=".35" stop-color="${F0}" stop-opacity=".9"/><stop offset="1" stop-color="${F0}"/></linearGradient>
+<linearGradient id="veu" x2="0" y2="1"><stop stop-color="${F0}" stop-opacity=".5"/><stop offset=".2" stop-color="${F0}" stop-opacity="0"/><stop offset=".42" stop-color="${F0}" stop-opacity="0"/><stop offset=".56" stop-color="${F0}" stop-opacity=".74"/><stop offset=".7" stop-color="${F0}" stop-opacity=".95"/><stop offset="1" stop-color="${F0}"/></linearGradient>
+<linearGradient id="veualto" x2="0" y2="1"><stop stop-color="${F0}" stop-opacity=".92"/><stop offset=".26" stop-color="${F0}" stop-opacity=".72"/><stop offset=".45" stop-color="${F0}" stop-opacity="0"/></linearGradient>
+<linearGradient id="luzpapel" x2="1" y2=".9"><stop stop-color="#8FA3D8" stop-opacity=".5"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".7" stop-color="#1A2148" stop-opacity=".2"/><stop offset="1" stop-color="#0A0D24" stop-opacity=".62"/></linearGradient>
+<filter id="sombra" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#000" flood-opacity=".75"/></filter>
 <pattern id="varre" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="2" fill="#fff" opacity=".045"/></pattern></defs>`;
 
 // secp256k1, a curva do Bitcoin: y² = x³ + 7. Só a escala dos eixos muda, para caber na moeda.
@@ -64,7 +82,7 @@ export class Kit {
   svg = '';
   readonly t: number; // segundo do vídeo
   readonly dt: number; // segundo desde a chegada desta tela
-  constructor(readonly frame: number, readonly inicio: number, readonly fim: number) {
+  constructor(readonly frame: number, readonly inicio: number, readonly fim: number, readonly arquivo: (f: string) => string = (f) => f) {
     this.t = frame / 30;
     this.dt = this.t - inicio;
   }
@@ -116,6 +134,21 @@ export class Kit {
     this.grupo(`translate(0 ${24 * (1 - k)})`, k);
     desenho();
     this.fecha();
+  };
+  /** Título sobre plano 3D: linha pequena + palavra enorme, embaixo (padrão) ou no alto, com o véu que garante a leitura. */
+  chamada = (cima: string, palavra: string, o: {em?: Quando; ate?: Quando; cor?: string; alto?: boolean; tamanho?: number} = {}) => {
+    const {em = 0, ate = 1e5, cor = B, alto = false, tamanho = 200} = o;
+    const z = Math.min(tamanho, 856 / largura(palavra, TITULO)), y = alto ? 330 + z : 1268;
+    this.mostra(em, () => {
+      if (cima) this.titulo(cima, y - z * 0.98 - 22, 74, em, W, CENTRO, 820);
+      this.titulo(palavra, y, z, this.em(em) + 0.12, cor, CENTRO, 856);
+    }, ate);
+  };
+  /** Contexto pequeno no alto de um plano 3D: data, lugar ou ILLUSTRATION. */
+  etiqueta = (v: string, q: Quando = 0, cor = W) => {
+    const k = this.vai(q);
+    this.caixa(CENTRO - 428, 246, 5, 40 * k, 0, B);
+    this.texto(v, 278, 34, {cor, x: CENTRO - 404, fonte: MONO, max: 800, ancora: 'start', op: k});
   };
   /** Palavra grande acima de uma janela de site ou terminal. */
   topo = (v: string, de: Quando = 0, ate: Quando = 1e5, tamanho = 140, cor = B) =>
@@ -202,6 +235,71 @@ export class Kit {
       this.oval(p[0], p[1], 15, 15, 'url(#spark)', 0.9 * o * Math.sin(k * Math.PI));
     }
     this.fecha();
+  };
+
+  // --- jornal ---
+  private papel = (x: number, y: number, w: number, h: number, giro: number, desenho?: () => void) => {
+    const id = `p${Math.round(x + y * 3 + w * 7 + h * 11)}`;
+    this.grupo(`rotate(${giro.toFixed(3)} ${x + w / 2} ${y + h / 2})`);
+    this.bruto(`<g filter="url(#sombra)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#E8DFCF"/></g><clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`);
+    this.bruto(`<image href="${this.arquivo('nv/folha.jpg')}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`);
+    this.bruto(`<g clip-path="url(#${id})">`);
+    desenho?.();
+    this.bruto(`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#luzpapel)" style="mix-blend-mode:multiply"/></g>`);
+    this.fecha();
+  };
+  // texto em serifa com traço embaixo (manchete) ou marca-texto (recorte)
+  private impresso = (v: string, x: number, y: number, z: number, max: number, entre: number, grifo: {trecho: string; em: Quando} | undefined, marca: boolean) => {
+    const linhas = quebra(v, z, max, 1.02, SERIFA), todo = linhas.join(' ');
+    const de = grifo ? todo.indexOf(grifo.trecho) : -1;
+    if (grifo && de < 0) throw new Error(`O grifo "${grifo.trecho}" não está no texto "${v.slice(0, 40)}…"`);
+    let pos = 0;
+    linhas.forEach((l, j) => {
+      const by = y + j * z * entre;
+      if (grifo) {
+        const a = Math.max(de, pos), b = Math.min(de + grifo.trecho.length, pos + l.length);
+        const k = b > a ? suaviza((this.dt - this.em(grifo.em) - (a - de) * 0.03) / (0.18 + (b - a) * 0.03)) : 0;
+        if (k) {
+          const x0 = x + largura(l.slice(0, a - pos), SERIFA) * z, w = largura(l.slice(a - pos, b - pos), SERIFA) * z * k;
+          if (marca) this.bruto(`<path d="M${x0 - 8} ${by - z * 0.78}l${w + 16} -5v${z * 1.08}l${-w - 16} 5Z" fill="${B}" opacity=".5"/>`);
+          else this.bruto(`<path d="M${x0 - 6} ${by + z * 0.2}Q${x0 + w * 0.4} ${by + z * 0.11} ${x0 + w + 6} ${by + z * 0.1}L${x0 + w + 8} ${by + z * 0.16}Q${x0 + w * 0.4} ${by + z * 0.18} ${x0 - 2} ${by + z * 0.27}Z" fill="${B}"/>`);
+        }
+      }
+      this.bruto(`<text x="${x}" y="${by}" font-family="${SERIFA}" font-weight="600" font-size="${z}" textLength="${(largura(l, SERIFA) * z).toFixed(1)}" fill="#151A2B">${esc(l)}</text>`);
+      pos += l.length + 1;
+    });
+    return linhas.length;
+  };
+  /** Recorte de jornal sobre a mesa (item com `janela: true`): a folha assenta, o traço corre na manchete e um trecho cai por cima. */
+  jornal = ({veiculo, secao = episodio.idioma === 'pt' ? 'IMPRENSA' : 'PRESS', data, titulo, grifo, autor, recorte, fonte}: Jornal) => {
+    const {dt} = this, u = limita(dt / Math.max(2, this.fim - this.inicio)), tinta = '#151A2B', cinza = '#4A5068';
+    let z = 128;
+    while (z > 66 && (quebra(titulo, z, 748, 1.02, SERIFA).length * z > (recorte ? 400 : 540) || titulo.split(' ').some((p) => largura(p, SERIFA) * z > 748))) z -= 4;
+    const pousa = 1 - suaviza((dt + 0.55) / 0.9); // ainda assenta quando a tela para
+    this.grupo(`translate(${-14 * u} ${30 - 44 * u + 60 * pousa}) translate(506 760) rotate(${-2.6 + 1.7 * u - 3 * pousa}) scale(${0.95 + 0.07 * u}) translate(-506 -760)`);
+    this.papel(-70, 250, 1190, 1010, 5.1);
+    this.papel(-60, 236, 1180, 1010, -3.2);
+    this.papel(-40, 226, 1130, 1030, 0, () => {
+      this.texto(secao, 316, 30, {cor: tinta, x: 118, fonte: MONO, ancora: 'start', max: 400});
+      this.texto(data, 316, 30, {cor: tinta, x: 894, fonte: MONO, ancora: 'end', max: 360});
+      this.caixa(118, 342, 776, 4, 0, tinta);
+      this.texto(veiculo, 424, 66, {cor: tinta, x: 116, fonte: CORPO, negrito: true, ancora: 'start', max: 776});
+      const n = this.impresso(titulo, 114, 452 + z, z, 748, 1.02, grifo, false), y = 452 + z * (1 + (n - 1) * 1.02) + 56;
+      this.caixa(118, y, 776, 2, 0, cinza);
+      if (autor) this.texto(autor, y + 58, 36, {cor: cinza, x: 118, fonte: CORPO, ancora: 'start', max: 776});
+      for (let j = 0; j < 14; j++) this.caixa(118 + (j % 2) * 400, y + 104 + (j >> 1) * 30, [376, 352, 366, 376, 340, 370, 250][(j >> 1) % 7], 9, 2, cinza, 'none', 0, 0.2);
+    });
+    this.fecha();
+    if (recorte) {
+      const k = this.vai(recorte.em, 0.5);
+      if (k) {
+        const zr = 56, linhas = quebra(recorte.texto, zr, 760, 1.02, SERIFA).length, h = linhas * zr * 1.24 + 96, y = 1222 - h;
+        this.grupo(`translate(0 ${-90 * (1 - k)}) rotate(${3.5 * (1 - k)} 506 ${y})`, k);
+        this.papel(-46, y, 1172, h, 0.9 - 0.5 * u, () => this.impresso(recorte.texto, 118, y + 48 + zr * 0.86, zr, 760, 1.24, recorte.grifo, true));
+        this.fecha();
+      }
+    }
+    this.texto(`${episodio.idioma === 'pt' ? 'FONTE' : 'SOURCE'} · ${fonte}`, 1312, 27, {cor: S, x: CENTRO, fonte: MONO, max: 820, op: this.vai(0.2)});
   };
 
   // --- janelas de evidência ---
@@ -342,12 +440,12 @@ export class Kit {
   };
 }
 
-function quebra(v: string, z: number, max: number, peso = 1) {
+function quebra(v: string, z: number, max: number, peso = 1, fonte = CORPO) {
   const out: string[] = [];
   let c = '';
   for (const w of v.split(' ')) {
     const n = c ? c + ' ' + w : w;
-    if (c && largura(n, CORPO) * peso * z > max) {
+    if (c && largura(n, fonte) * peso * z > max) {
       out.push(c);
       c = w;
     } else c = n;
@@ -365,13 +463,24 @@ export function chegadas(itens: Item[]) {
   return cache.chegadas;
 }
 
-/** O quadro inteiro, como SVG. */
-export function desenhar(frame: number, itens: Item[]) {
-  const tempos = chegadas(itens), g = new Kit(frame, 0, duracaoTotal), {t} = g;
-  const u = (s: number, d: number) => suaviza((t - s) / d);
-  // a rolagem termina quando a frase começa: a janela não passa por trás da legenda nova
-  const rola = tempos.slice(1).reduce((a, v) => a + suaviza((t - v + 0.86) / 0.92), 0);
-  const saida = fimDaVoz + 0.36;
+// a rolagem termina quando a frase começa: a janela não passa por trás da legenda nova
+const rolagem = (t: number, itens: Item[]) => chegadas(itens).slice(1).reduce((a, v) => a + suaviza((t - v + 0.86) / 0.92), 0);
+const SAIDA = fimDaVoz + 0.36;
+
+/** Os planos 3D que aparecem neste quadro, já na altura certa da rolagem (tela cheia: passo de 1920). */
+export function planosNoQuadro(frame: number, itens: Item[]) {
+  const rola = rolagem(frame / 30, itens);
+  return itens.flatMap((it, n) => {
+    const p = PLANOS[it.id], y = (n - rola) * 1920;
+    if (!p || Math.abs(y) >= 1919) return [];
+    const q = Math.max(0, Math.min(frame - p.de, p.ate - p.de - 1));
+    return [{id: it.id, y, arquivo: `cinema/${it.id}/${String(q).padStart(5, '0')}.jpg`, opacidade: 1 - suaviza((frame / 30 - SAIDA) / 0.6)}];
+  });
+}
+
+/** A água, atrás de tudo. */
+export function fundo(frame: number, itens: Item[]) {
+  const g = new Kit(frame, 0, duracaoTotal), {t} = g, rola = rolagem(t, itens);
   g.bruto(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${defs}<rect width="1080" height="1920" fill="url(#sea)"/>`);
   g.grupo(`translate(0 ${-46 * Math.sin(Math.PI * (rola % 1))})`); // a água sente a rolagem
   for (let j = 0; j < 9; j++) {
@@ -380,20 +489,29 @@ export function desenhar(frame: number, itens: Item[]) {
   }
   g.fecha();
   g.oval(490 + 160 * Math.sin(t * 0.54), 105, 810, 280, 'url(#spot)', 0.19);
+  return g.svg + '</svg>';
+}
+
+/** Tudo que fica na frente da água e dos planos 3D, como SVG. */
+export function desenhar(frame: number, itens: Item[], arquivo: (f: string) => string) {
+  const tempos = chegadas(itens), g = new Kit(frame, 0, duracaoTotal), {t} = g, rola = rolagem(t, itens), saida = SAIDA;
+  const u = (s: number, d: number) => suaviza((t - s) / d);
+  g.bruto(`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${defs}`);
 
   g.grupo('', 1 - u(saida, 0.6));
   itens.forEach((it, n) => {
     const fora = (n - rola) * PASSO;
     if (Math.abs(fora) > PASSO - 3) return;
-    const k = new Kit(frame, tempos[n], tempos[n + 1] ?? saida);
+    const k = new Kit(frame, tempos[n], tempos[n + 1] ?? saida, arquivo), cheia = !it.janela && PLANOS[it.id];
+    if (cheia) g.bruto(`<rect y="${((n - rola) * 1920).toFixed(2)}" width="1080" height="1920" fill="url(#${it.alto ? 'veualto' : 'veu'})"/>`);
     k.grupo(`translate(0 ${fora.toFixed(2)})`);
-    if (it.janela) k.bruto('<g>');
+    if (it.janela || cheia) k.bruto('<g>');
     else {
       k.caixa(78, 220, 856, 1056, 60, 'url(#glass)', 'url(#rim)');
       k.bruto('<g clip-path="url(#inside)">');
       k.oval(230 + 590 * (0.5 + 0.5 * Math.sin(t * 0.75)), 219, 380, 180, 'url(#spot)', 0.22);
     }
-    const zoom = it.janela ? 1 : 0.987 + 0.027 * suaviza(k.dt / (k.fim - k.inicio));
+    const zoom = it.janela || cheia ? 1 : 0.987 + 0.027 * suaviza(k.dt / (k.fim - k.inicio));
     k.grupo(`translate(506 748) scale(${zoom}) translate(-506 -748)`);
     it.cena(k);
     k.fecha(); k.fecha(); k.fecha();

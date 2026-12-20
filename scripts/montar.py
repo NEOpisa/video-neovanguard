@@ -57,7 +57,7 @@ def legendas(palavras, por_linha=24, linhas=2):
         if atual and (n_linhas(atual + [p]) > linhas or p['i'] - atual[-1]['f'] > 0.5):
             fecha()
         atual.append(p)
-        if re.search(r'[.?!…]$', p['t']):
+        if re.search(r'[.?!…]$', p['t']) and not re.fullmatch(r'(Mt|Mr|Mrs|Ms|Dr|Sr|Sra|St|No|vs|Inc|Prof|[A-Z])\.', p['t']):
             fecha()
     fecha()
     # Cada legenda fica até a próxima começar (sem piscar no meio de pausas curtas).

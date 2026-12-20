@@ -1,1 +1,731 @@
-{"titulo": "Modelo", "idioma": "en", "audio": "", "duracao": 33.09, "palavras": [{"t": "What", "i": 0.2, "f": 0.54}, {"t": "is", "i": 0.59, "f": 0.84}, {"t": "the", "i": 0.89, "f": 1.185}, {"t": "math", "i": 1.235, "f": 1.575}, {"t": "behind", "i": 1.625, "f": 2.055}, {"t": "Bitcoin?", "i": 2.105, "f": 2.625}, {"t": "One", "i": 3.125, "f": 3.42}, {"t": "curve", "i": 3.47, "f": 3.855}, {"t": "turns", "i": 3.905, "f": 4.29}, {"t": "a", "i": 4.34, "f": 4.545}, {"t": "secret", "i": 4.595, "f": 5.025}, {"t": "key", "i": 5.075, "f": 5.37}, {"t": "into", "i": 5.42, "f": 5.76}, {"t": "a", "i": 5.81, "f": 6.015}, {"t": "lock", "i": 6.065, "f": 6.405}, {"t": "that", "i": 6.455, "f": 6.795}, {"t": "protects", "i": 6.845, "f": 7.365}, {"t": "your", "i": 7.415, "f": 7.755}, {"t": "coins.", "i": 7.805, "f": 8.235}, {"t": "The", "i": 8.735, "f": 9.03}, {"t": "original", "i": 9.08, "f": 9.6}, {"t": "paper", "i": 9.65, "f": 10.035}, {"t": "described", "i": 10.085, "f": 10.65}, {"t": "payments", "i": 10.7, "f": 11.22}, {"t": "sent", "i": 11.27, "f": 11.61}, {"t": "directly", "i": 11.66, "f": 12.18}, {"t": "between", "i": 12.23, "f": 12.705}, {"t": "people,", "i": 12.755, "f": 13.23}, {"t": "without", "i": 13.43, "f": 13.905}, {"t": "a", "i": 13.955, "f": 14.16}, {"t": "bank", "i": 14.21, "f": 14.55}, {"t": "in", "i": 14.6, "f": 14.85}, {"t": "the", "i": 14.9, "f": 15.195}, {"t": "middle.", "i": 15.245, "f": 15.72}, {"t": "Later,", "i": 16.22, "f": 16.65}, {"t": "a", "i": 16.85, "f": 17.055}, {"t": "public", "i": 17.105, "f": 17.535}, {"t": "specification", "i": 17.585, "f": 18.33}, {"t": "defined", "i": 18.38, "f": 18.855}, {"t": "a", "i": 18.905, "f": 19.11}, {"t": "new", "i": 19.16, "f": 19.455}, {"t": "kind", "i": 19.505, "f": 19.845}, {"t": "of", "i": 19.895, "f": 20.145}, {"t": "signature", "i": 20.195, "f": 20.76}, {"t": "for", "i": 20.81, "f": 21.105}, {"t": "the", "i": 21.155, "f": 21.45}, {"t": "same", "i": 21.5, "f": 21.84}, {"t": "curve,", "i": 21.89, "f": 22.32}, {"t": "open", "i": 22.52, "f": 22.86}, {"t": "for", "i": 22.91, "f": 23.205}, {"t": "anyone", "i": 23.255, "f": 23.685}, {"t": "to", "i": 23.735, "f": 23.985}, {"t": "read.", "i": 24.035, "f": 24.42}, {"t": "Any", "i": 24.92, "f": 25.215}, {"t": "new", "i": 25.265, "f": 25.56}, {"t": "upgrade", "i": 25.61, "f": 26.085}, {"t": "takes", "i": 26.135, "f": 26.52}, {"t": "review,", "i": 26.57, "f": 27.045}, {"t": "adoption,", "i": 27.245, "f": 27.81}, {"t": "and", "i": 28.01, "f": 28.305}, {"t": "time.", "i": 28.355, "f": 28.74}, {"t": "Cryptography", "i": 29.24, "f": 29.94}, {"t": "can", "i": 29.99, "f": 30.285}, {"t": "change.", "i": 30.335, "f": 30.81}, {"t": "The", "i": 31.31, "f": 31.605}, {"t": "principle", "i": 31.655, "f": 32.22}, {"t": "remains.", "i": 32.27, "f": 32.79}], "cenas": [{"id": "c1", "ref": "What is the", "inicio": 0, "fim": 2.975}, {"id": "c2", "ref": "One curve", "inicio": 2.975, "fim": 8.585}, {"id": "c3", "ref": "The original paper", "inicio": 8.585, "fim": 16.07}, {"id": "c4", "ref": "Later, a public", "inicio": 16.07, "fim": 24.77}, {"id": "c5", "ref": "Any new upgrade", "inicio": 24.77, "fim": 29.09}, {"id": "c6", "ref": "Cryptography can change", "inicio": 29.09, "fim": 37.59}], "legendas": [{"inicio": 0.2, "fim": 3.125, "texto": "What is the math behind\nBitcoin?"}, {"inicio": 3.125, "fim": 6.845, "texto": "One curve turns a secret\nkey into a lock that"}, {"inicio": 6.845, "fim": 8.735, "texto": "protects your coins."}, {"inicio": 8.735, "fim": 11.66, "texto": "The original paper\ndescribed payments sent"}, {"inicio": 11.66, "fim": 15.245, "texto": "directly between people,\nwithout a bank in the"}, {"inicio": 15.245, "fim": 16.22, "texto": "middle."}, {"inicio": 16.22, "fim": 19.16, "texto": "Later, a public\nspecification defined a"}, {"inicio": 19.16, "fim": 22.91, "texto": "new kind of signature\nfor the same curve, open"}, {"inicio": 22.91, "fim": 24.92, "texto": "for anyone to read."}, {"inicio": 24.92, "fim": 28.355, "texto": "Any new upgrade takes\nreview, adoption, and"}, {"inicio": 28.355, "fim": 29.24, "texto": "time."}, {"inicio": 29.24, "fim": 31.31, "texto": "Cryptography can change."}, {"inicio": 31.31, "fim": 32.79, "texto": "The principle remains."}], "destaques": ["Bitcoin", "curve", "signature", "secret"], "semLegenda": ["c6"]}
+{
+ "titulo": "Modelo",
+ "idioma": "en",
+ "audio": "",
+ "duracao": 52.685,
+ "palavras": [
+  {
+   "t": "Is",
+   "i": 0.2,
+   "f": 0.45
+  },
+  {
+   "t": "Bitcoin",
+   "i": 0.5,
+   "f": 0.975
+  },
+  {
+   "t": "already",
+   "i": 1.025,
+   "f": 1.5
+  },
+  {
+   "t": "dead,",
+   "i": 1.55,
+   "f": 1.89
+  },
+  {
+   "t": "as",
+   "i": 2.09,
+   "f": 2.34
+  },
+  {
+   "t": "so",
+   "i": 2.39,
+   "f": 2.64
+  },
+  {
+   "t": "many",
+   "i": 2.69,
+   "f": 3.03
+  },
+  {
+   "t": "headlines",
+   "i": 3.08,
+   "f": 3.645
+  },
+  {
+   "t": "keep",
+   "i": 3.695,
+   "f": 4.035
+  },
+  {
+   "t": "saying?",
+   "i": 4.085,
+   "f": 4.515
+  },
+  {
+   "t": "In",
+   "i": 5.015,
+   "f": 5.265
+  },
+  {
+   "t": "2011,",
+   "i": 5.315,
+   "f": 5.655
+  },
+  {
+   "t": "WIRED",
+   "i": 5.855,
+   "f": 6.24
+  },
+  {
+   "t": "wrote",
+   "i": 6.29,
+   "f": 6.675
+  },
+  {
+   "t": "about",
+   "i": 6.725,
+   "f": 7.11
+  },
+  {
+   "t": "its",
+   "i": 7.16,
+   "f": 7.455
+  },
+  {
+   "t": "fall,",
+   "i": 7.505,
+   "f": 7.845
+  },
+  {
+   "t": "under",
+   "i": 8.045,
+   "f": 8.43
+  },
+  {
+   "t": "this",
+   "i": 8.48,
+   "f": 8.82
+  },
+  {
+   "t": "very",
+   "i": 8.87,
+   "f": 9.21
+  },
+  {
+   "t": "headline.",
+   "i": 9.26,
+   "f": 9.78
+  },
+  {
+   "t": "In",
+   "i": 10.28,
+   "f": 10.53
+  },
+  {
+   "t": "2014,",
+   "i": 10.58,
+   "f": 10.92
+  },
+  {
+   "t": "the",
+   "i": 11.12,
+   "f": 11.415
+  },
+  {
+   "t": "exchange",
+   "i": 11.465,
+   "f": 11.985
+  },
+  {
+   "t": "Mt.",
+   "i": 12.035,
+   "f": 12.285
+  },
+  {
+   "t": "Gox",
+   "i": 12.335,
+   "f": 12.63
+  },
+  {
+   "t": "collapsed",
+   "i": 12.68,
+   "f": 13.245
+  },
+  {
+   "t": "under",
+   "i": 13.295,
+   "f": 13.68
+  },
+  {
+   "t": "its",
+   "i": 13.73,
+   "f": 14.025
+  },
+  {
+   "t": "own",
+   "i": 14.075,
+   "f": 14.37
+  },
+  {
+   "t": "weight,",
+   "i": 14.42,
+   "f": 14.85
+  },
+  {
+   "t": "and",
+   "i": 15.05,
+   "f": 15.345
+  },
+  {
+   "t": "most",
+   "i": 15.395,
+   "f": 15.735
+  },
+  {
+   "t": "of",
+   "i": 15.785,
+   "f": 16.035
+  },
+  {
+   "t": "its",
+   "i": 16.085,
+   "f": 16.38
+  },
+  {
+   "t": "customers'",
+   "i": 16.43,
+   "f": 17.04
+  },
+  {
+   "t": "coins",
+   "i": 17.09,
+   "f": 17.475
+  },
+  {
+   "t": "were",
+   "i": 17.525,
+   "f": 17.865
+  },
+  {
+   "t": "simply",
+   "i": 17.915,
+   "f": 18.345
+  },
+  {
+   "t": "gone,",
+   "i": 18.395,
+   "f": 18.735
+  },
+  {
+   "t": "with",
+   "i": 18.935,
+   "f": 19.275
+  },
+  {
+   "t": "no",
+   "i": 19.325,
+   "f": 19.575
+  },
+  {
+   "t": "bank",
+   "i": 19.625,
+   "f": 19.965
+  },
+  {
+   "t": "to",
+   "i": 20.015,
+   "f": 20.265
+  },
+  {
+   "t": "cover",
+   "i": 20.315,
+   "f": 20.7
+  },
+  {
+   "t": "them.",
+   "i": 20.75,
+   "f": 21.09
+  },
+  {
+   "t": "But",
+   "i": 21.59,
+   "f": 21.885
+  },
+  {
+   "t": "the",
+   "i": 21.935,
+   "f": 22.23
+  },
+  {
+   "t": "network",
+   "i": 22.28,
+   "f": 22.755
+  },
+  {
+   "t": "kept",
+   "i": 22.805,
+   "f": 23.145
+  },
+  {
+   "t": "running,",
+   "i": 23.195,
+   "f": 23.67
+  },
+  {
+   "t": "one",
+   "i": 23.87,
+   "f": 24.165
+  },
+  {
+   "t": "block",
+   "i": 24.215,
+   "f": 24.6
+  },
+  {
+   "t": "after",
+   "i": 24.65,
+   "f": 25.035
+  },
+  {
+   "t": "another.",
+   "i": 25.085,
+   "f": 25.56
+  },
+  {
+   "t": "One",
+   "i": 26.06,
+   "f": 26.355
+  },
+  {
+   "t": "curve",
+   "i": 26.405,
+   "f": 26.79
+  },
+  {
+   "t": "turns",
+   "i": 26.84,
+   "f": 27.225
+  },
+  {
+   "t": "a",
+   "i": 27.275,
+   "f": 27.48
+  },
+  {
+   "t": "secret",
+   "i": 27.53,
+   "f": 27.96
+  },
+  {
+   "t": "key",
+   "i": 28.01,
+   "f": 28.305
+  },
+  {
+   "t": "into",
+   "i": 28.355,
+   "f": 28.695
+  },
+  {
+   "t": "a",
+   "i": 28.745,
+   "f": 28.95
+  },
+  {
+   "t": "lock",
+   "i": 29.0,
+   "f": 29.34
+  },
+  {
+   "t": "that",
+   "i": 29.39,
+   "f": 29.73
+  },
+  {
+   "t": "protects",
+   "i": 29.78,
+   "f": 30.3
+  },
+  {
+   "t": "your",
+   "i": 30.35,
+   "f": 30.69
+  },
+  {
+   "t": "coins.",
+   "i": 30.74,
+   "f": 31.125
+  },
+  {
+   "t": "The",
+   "i": 31.625,
+   "f": 31.92
+  },
+  {
+   "t": "original",
+   "i": 31.97,
+   "f": 32.49
+  },
+  {
+   "t": "paper",
+   "i": 32.54,
+   "f": 32.925
+  },
+  {
+   "t": "described",
+   "i": 32.975,
+   "f": 33.54
+  },
+  {
+   "t": "payments",
+   "i": 33.59,
+   "f": 34.11
+  },
+  {
+   "t": "sent",
+   "i": 34.16,
+   "f": 34.5
+  },
+  {
+   "t": "directly",
+   "i": 34.55,
+   "f": 35.07
+  },
+  {
+   "t": "between",
+   "i": 35.12,
+   "f": 35.595
+  },
+  {
+   "t": "people,",
+   "i": 35.645,
+   "f": 36.075
+  },
+  {
+   "t": "without",
+   "i": 36.275,
+   "f": 36.75
+  },
+  {
+   "t": "a",
+   "i": 36.8,
+   "f": 37.005
+  },
+  {
+   "t": "bank",
+   "i": 37.055,
+   "f": 37.395
+  },
+  {
+   "t": "in",
+   "i": 37.445,
+   "f": 37.695
+  },
+  {
+   "t": "the",
+   "i": 37.745,
+   "f": 38.04
+  },
+  {
+   "t": "middle.",
+   "i": 38.09,
+   "f": 38.52
+  },
+  {
+   "t": "Later,",
+   "i": 39.02,
+   "f": 39.405
+  },
+  {
+   "t": "a",
+   "i": 39.605,
+   "f": 39.81
+  },
+  {
+   "t": "public",
+   "i": 39.86,
+   "f": 40.29
+  },
+  {
+   "t": "specification",
+   "i": 40.34,
+   "f": 41.085
+  },
+  {
+   "t": "defined",
+   "i": 41.135,
+   "f": 41.61
+  },
+  {
+   "t": "a",
+   "i": 41.66,
+   "f": 41.865
+  },
+  {
+   "t": "new",
+   "i": 41.915,
+   "f": 42.21
+  },
+  {
+   "t": "signature",
+   "i": 42.26,
+   "f": 42.825
+  },
+  {
+   "t": "for",
+   "i": 42.875,
+   "f": 43.17
+  },
+  {
+   "t": "anyone",
+   "i": 43.22,
+   "f": 43.65
+  },
+  {
+   "t": "to",
+   "i": 43.7,
+   "f": 43.95
+  },
+  {
+   "t": "read.",
+   "i": 44.0,
+   "f": 44.34
+  },
+  {
+   "t": "Any",
+   "i": 44.84,
+   "f": 45.135
+  },
+  {
+   "t": "new",
+   "i": 45.185,
+   "f": 45.48
+  },
+  {
+   "t": "upgrade",
+   "i": 45.53,
+   "f": 46.005
+  },
+  {
+   "t": "takes",
+   "i": 46.055,
+   "f": 46.44
+  },
+  {
+   "t": "review,",
+   "i": 46.49,
+   "f": 46.92
+  },
+  {
+   "t": "adoption,",
+   "i": 47.12,
+   "f": 47.64
+  },
+  {
+   "t": "and",
+   "i": 47.84,
+   "f": 48.135
+  },
+  {
+   "t": "time.",
+   "i": 48.185,
+   "f": 48.525
+  },
+  {
+   "t": "Cryptography",
+   "i": 49.025,
+   "f": 49.725
+  },
+  {
+   "t": "can",
+   "i": 49.775,
+   "f": 50.07
+  },
+  {
+   "t": "change.",
+   "i": 50.12,
+   "f": 50.55
+  },
+  {
+   "t": "The",
+   "i": 51.05,
+   "f": 51.345
+  },
+  {
+   "t": "principle",
+   "i": 51.395,
+   "f": 51.96
+  },
+  {
+   "t": "remains.",
+   "i": 52.01,
+   "f": 52.485
+  }
+ ],
+ "cenas": [
+  {
+   "id": "c1",
+   "ref": "Is Bitcoin",
+   "inicio": 0,
+   "fim": 4.865
+  },
+  {
+   "id": "c2",
+   "ref": "In 2011",
+   "inicio": 4.865,
+   "fim": 10.13
+  },
+  {
+   "id": "c3",
+   "ref": "In 2014",
+   "inicio": 10.13,
+   "fim": 14.9
+  },
+  {
+   "id": "c4",
+   "ref": "and most",
+   "inicio": 14.9,
+   "fim": 21.44
+  },
+  {
+   "id": "c5",
+   "ref": "But the",
+   "inicio": 21.44,
+   "fim": 25.91
+  },
+  {
+   "id": "c6",
+   "ref": "One curve",
+   "inicio": 25.91,
+   "fim": 31.475
+  },
+  {
+   "id": "c7",
+   "ref": "The original",
+   "inicio": 31.475,
+   "fim": 38.87
+  },
+  {
+   "id": "c8",
+   "ref": "Later a",
+   "inicio": 38.87,
+   "fim": 44.69
+  },
+  {
+   "id": "c9",
+   "ref": "Any new",
+   "inicio": 44.69,
+   "fim": 48.875
+  },
+  {
+   "id": "c10",
+   "ref": "Cryptography can",
+   "inicio": 48.875,
+   "fim": 57.185
+  }
+ ],
+ "legendas": [
+  {
+   "inicio": 0.2,
+   "fim": 3.695,
+   "texto": "Is Bitcoin already dead,\nas so many headlines"
+  },
+  {
+   "inicio": 3.695,
+   "fim": 5.015,
+   "texto": "keep saying?"
+  },
+  {
+   "inicio": 5.015,
+   "fim": 8.48,
+   "texto": "In 2011, WIRED wrote\nabout its fall, under"
+  },
+  {
+   "inicio": 8.48,
+   "fim": 10.28,
+   "texto": "this very headline."
+  },
+  {
+   "inicio": 10.28,
+   "fim": 13.73,
+   "texto": "In 2014, the exchange\nMt. Gox collapsed under"
+  },
+  {
+   "inicio": 13.73,
+   "fim": 17.525,
+   "texto": "its own weight, and most\nof its customers' coins"
+  },
+  {
+   "inicio": 17.525,
+   "fim": 21.59,
+   "texto": "were simply gone, with\nno bank to cover them."
+  },
+  {
+   "inicio": 21.59,
+   "fim": 25.085,
+   "texto": "But the network kept\nrunning, one block after"
+  },
+  {
+   "inicio": 25.085,
+   "fim": 26.06,
+   "texto": "another."
+  },
+  {
+   "inicio": 26.06,
+   "fim": 29.78,
+   "texto": "One curve turns a secret\nkey into a lock that"
+  },
+  {
+   "inicio": 29.78,
+   "fim": 31.625,
+   "texto": "protects your coins."
+  },
+  {
+   "inicio": 31.625,
+   "fim": 34.55,
+   "texto": "The original paper\ndescribed payments sent"
+  },
+  {
+   "inicio": 34.55,
+   "fim": 38.09,
+   "texto": "directly between people,\nwithout a bank in the"
+  },
+  {
+   "inicio": 38.09,
+   "fim": 39.02,
+   "texto": "middle."
+  },
+  {
+   "inicio": 39.02,
+   "fim": 41.915,
+   "texto": "Later, a public\nspecification defined a"
+  },
+  {
+   "inicio": 41.915,
+   "fim": 44.84,
+   "texto": "new signature for anyone\nto read."
+  },
+  {
+   "inicio": 44.84,
+   "fim": 48.185,
+   "texto": "Any new upgrade takes\nreview, adoption, and"
+  },
+  {
+   "inicio": 48.185,
+   "fim": 49.025,
+   "texto": "time."
+  },
+  {
+   "inicio": 49.025,
+   "fim": 51.05,
+   "texto": "Cryptography can change."
+  },
+  {
+   "inicio": 51.05,
+   "fim": 52.485,
+   "texto": "The principle remains."
+  }
+ ],
+ "destaques": [
+  "Bitcoin",
+  "curve",
+  "network",
+  "collapsed"
+ ],
+ "semLegenda": [
+  "c10"
+ ]
+}

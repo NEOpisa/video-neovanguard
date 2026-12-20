@@ -2,12 +2,13 @@
 
 A credibilidade da série depende disto: o que aparece como documento é o documento.
 
-## Site ou terminal
+## Site, terminal ou jornal
 
 | Tipo | Quando | Componente |
 |---|---|---|
 | **Site** | comunicado, artigo, post de fórum, página de documentação, notícia | `k.site` |
 | **Terminal** | especificação (BIP, RFC), dado técnico (bloco, hash, parâmetro), trecho de código, cabeçalho de arquivo | `k.terminal` |
+| **Jornal** | manchete, reportagem, comunicado oficial, documento de processo: quando o peso histórico da notícia importa | `k.jornal` |
 
 PDF científico: site, com o título, autores e data da primeira página, e o trecho do
 resumo no corpo.
@@ -23,6 +24,14 @@ resumo no corpo.
 4. Terminal: o comando é ilustrativo (`head bip-0340.mediawiki`), mas as linhas exibidas
    são as do arquivo real. Nunca mostre saída inventada (hash, número de bloco, valor).
 5. Registre em `entrega/fontes.md`: nome, URL, data, trecho usado, cena.
+
+## Jornal
+
+- Veículo, data, manchete e autor **como foram publicados**. Nunca escreva manchete: se a notícia não existe, não há jornal.
+- `veiculo` em letra comum, sem logotipo nem imitação da capa. Matéria que só saiu na web também pode virar recorte; o rodapé diz a origem.
+- `grifo` sublinha uma ou duas palavras da manchete, na hora da fala. `recorte` traz uma frase copiada da matéria, com marca-texto.
+- As linhas cinza são só textura. Não ponha texto inventado no lugar.
+- Jornal ou site? Jornal para "noticiaram", "declararam", passado; site para "está publicado", "veja aqui". Não use os dois para a mesma fonte.
 
 ## Moldura
 

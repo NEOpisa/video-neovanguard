@@ -1,23 +1,38 @@
 // Exemplo curto que usa todas as peças do padrão. Serve de referência para escrever um episódio.
 // Cada cena recebe o kit `k` (src/nv/motor.ts) e prende tudo às palavras da narração.
+// Os planos 3D de cada tela estão em public/dados/planos.json, pelo mesmo id.
 import {cores} from '../marca';
 import type {Item, Kit, Terminal} from '../nv/motor';
 
-const abertura = (k: Kit) => {
-  k.moeda({y: 950, tamanho: 2.1, desenho: k.vai(0, 1.2)});
-  k.titulo('THE MATH', 346, 82, 0, cores.texto);
-  k.titulo('BEHIND', 556, 236, 0.2);
-  k.titulo('BITCOIN', 685, 126, 'math', cores.texto);
+// --- planos 3D em tela cheia ---
+const abertura = (k: Kit) => k.chamada('IS BITCOIN', 'DEAD?', {cor: cores.texto, tamanho: 220});
+
+const empresa = (k: Kit) => {
+  k.etiqueta('FEB 28, 2014');
+  k.chamada('THE EXCHANGE', 'COLLAPSED', {em: 'collapsed'});
+};
+const sumiu = (k: Kit) => k.chamada('THE COINS WERE', 'GONE', {em: 'gone', cor: cores.texto, tamanho: 220});
+
+const rede = (k: Kit) => {
+  k.etiqueta('ILLUSTRATION');
+  k.chamada('THE NETWORK', 'KEPT RUNNING', {em: 'kept running'});
 };
 
 const chave = (k: Kit) => {
-  const vira = k.vai('secret key', 0.9), tranca = k.vai('protects', 0.8), haste = vira - tranca;
-  k.mostra(0, () => k.titulo('ONE CURVE', 470, 150), 'secret key');
-  k.mostra('secret key', () => k.titulo('SECRET KEY', 437, 146, 'secret key'), 'protects');
-  k.mostra('protects', () => k.titulo('PROTECTED', 437, 146, 'protects', cores.texto));
-  k.moeda({y: 878, tamanho: 2.7 - 1.2 * vira + 0.1 * tranca, x: 506 - 168 * haste, chave: haste, cadeado: tranca});
-  k.certo(662, 1008, 'your coins');
+  k.chamada('ONE CURVE', 'SECRET KEY', {em: 'secret key', ate: 'protects'});
+  k.chamada('YOUR COINS', 'PROTECTED', {em: 'protects', cor: cores.texto});
 };
+
+// --- jornal, site e terminal (janela: true), sobre um plano 3D desfocado ---
+const manchete = (k: Kit) =>
+  k.jornal({
+    veiculo: 'WIRED',
+    data: 'NOV 23, 2011',
+    titulo: 'The Rise and Fall of Bitcoin',
+    grifo: {trecho: 'Fall', em: 'its fall'},
+    autor: 'Benjamin Wallace',
+    fonte: 'wired.com · 2011',
+  });
 
 const whitepaper = (k: Kit) => {
   k.topo('PEER-TO-PEER');
@@ -54,6 +69,7 @@ const bip340 = (k: Kit) => {
   k.certo(840, 1080, k.fimTerminal(BIP));
 };
 
+// --- ideia sem modelo 3D: painel de vidro sobre a água ---
 const passos = (k: Kit) => {
   k.titulo('MIGRATION', 459, 140);
   k.lista([
@@ -77,6 +93,10 @@ const fecho = (k: Kit) => {
 
 export const itens: Item[] = [
   {id: 'abertura', frase: '', altura: 1056, cena: abertura},
+  {id: 'manchete', frase: 'In 2011', altura: 1056, janela: true, cena: manchete},
+  {id: 'empresa', frase: 'In 2014', altura: 1056, cena: empresa},
+  {id: 'sumiu', frase: 'and most of its', altura: 1056, cena: sumiu},
+  {id: 'rede', frase: 'But the network', altura: 1056, cena: rede},
   {id: 'chave', frase: 'One curve', altura: 1056, cena: chave},
   {id: 'whitepaper', frase: 'The original paper', altura: 1056, janela: true, cena: whitepaper},
   {id: 'bip340', frase: 'Later a public', altura: 1056, janela: true, cena: bip340},

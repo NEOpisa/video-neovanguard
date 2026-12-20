@@ -1,0 +1,10 @@
+{
+  "abertura": {"plano": "unidade", "camera": {"movimento": "empurra", "forca": 0.6}, "luz": 1.5},
+  "manchete": {"plano": "past", "camera": "trilho"},
+  "empresa": {"plano": "mt", "letreiro": "MT. GOX", "marcas": {"collapsed": 0.55}, "camera": "respira"},
+  "sumiu": {"plano": "cofre-vazio", "marcas": {"gone": 0.72}},
+  "rede": {"plano": "panic2", "marcas": {"kept running": 0.5}, "camera": {"movimento": "orbita", "sentido": -1}},
+  "chave": {"plano": "tranca", "marcas": {"protects": 0.55}, "camera": "respira"},
+  "whitepaper": {"plano": "taxa", "camera": "respira"},
+  "bip340": {"plano": "survive"}
+}
